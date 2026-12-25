@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "小雅课程资料助手",
+  "version": "1.0.0",
+  "description": "小雅课堂资料整理与批量下载：导出课程大纲、公告、任务清单与目录，批量下载 PPT、PDF、Word 等文档资料（自动跳过视频）",
+  "permissions": [
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.ai-augmented.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.ai-augmented.com/app/jx-web/*"
+      ],
+      "js": [
+        "ui_theme.js",
+        "xiaoya_api.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
